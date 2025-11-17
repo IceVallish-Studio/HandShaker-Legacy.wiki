@@ -9,6 +9,7 @@
 # Build just the Paper plugin
 ./gradlew :paper:build
 ```
+## Integrity 
 
 If you want to modify / make your own plugin for handling your tasks and keeping compatibility with original handshaker client side mod, just copy from compiled version public.cer and put in the same directory in your plugin, but if you want to modify client mod then you should create your own signature.
 
