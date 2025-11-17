@@ -1,5 +1,3 @@
-## Installation
-
 ### Server (Paper)
 
 1. Download `hand-shaker-paper-<version>.jar` from [Modrinth](https://modrinth.com/plugin/hand-shaker/versions) or [Github](https://github.com/suskese/hand-shaker/releases).
