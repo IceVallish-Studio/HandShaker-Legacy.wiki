@@ -73,6 +73,11 @@ Integrity: Signed
 #"Signed" - Accepts only-signed handshaker copies, preventing using modified handshaker mod
 #"Dev" - Accepts non-signed copy's, Only for personal use or self signed copies (Could be potentially dangerous)
 
+Operation Mode: blacklist
+
+#"blacklist" - Blocks join requests with blacklisted mods
+#"whitelist" - Accepts ONLY allowed mods, any non-whitelisted mod will cause kick. Set only after running /handshake whitelist_update to whitelist all mods from current client instance, otherwise you newer could join unless manually setting Operation Mode: blacklist
+
 Kick Message: "You are using a blacklisted mod: {mod}. Please remove it to join this server."
 
 Missing mod message: "To connect to this server please download 'Hand-shaker' mod."
@@ -87,6 +92,7 @@ Blacklisted Mods:
 Example of default `hand-shaker.json` for Fabric server:
 ```json
 { "integrity": "SIGNED",
+  "operation_mode: "BLACKLIST",
   "behavior": "STRICT",
   "kick_message": "You are using a blacklisted mod: {mod}. Please remove it to join this server.",
   "missing_mod_message": "To connect to this server please download \u0027Hand-shaker\u0027 mod.",
