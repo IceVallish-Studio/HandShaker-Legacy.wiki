@@ -1,3 +1,76 @@
+## 5.0.0
+
+`Integrity`:
+
+- `Signed` - Accepts only-signed handshaker copies, preventing using modified handshaker mod.
+
+- `Dev` - Accepts non-signed copy's, Only for personal use or self signed copies (Could be potentially dangerous)
+
+`Behavior`:
+
+- `Strict` - Kick clients with blacklisted mods + Kick non Hand-shaker mod clients.
+- `Vanilla` - Kick clients with blacklisted mods but ignoring non Hand-shaker mod clients (Could be dangerous if clients spoofs clients)
+
+`Default Mode`:
+
+- `allowed` - Unlisted mods are permitted (permissive)
+- `blacklisted` - Unlisted mods will cause kick (restrictive)
+
+
+Per-mod configuration
+
+```"Mods": {
+    "mod_example": {
+      "mode": "BLACKLISTED",
+      "action": "Ban"
+```
+`mode`:
+- `required` - Mod must be present to join the server
+- `allowed` - Mod is permitted but not required
+- `blacklisted` - Mod will cause kick if detected
+
+`action`:
+- `kick`
+- `ban`
+
+
+
+Example of default `hand-shaker.json` for servers:
+
+```yaml
+{
+  "config": "v3",
+  "Integrity": "Signed",
+  "Behavior": "Strict",
+  "Invalid signature kick message": "Invalid client signature. Please use the official client.",
+  "Kick Message": "You are using a blacklisted mod: {mod}. Please remove it to join this server.",
+  "Missing mod message": "To connect to this server please download \u0027Hand-shaker\u0027 mod.",
+  "Missing required mod message": "You are missing required mods: {mod}. Please install them to join this server.",
+  "Default Mode": "allowed",
+  "Ignored Mods": [
+    "fabric-api"
+  ],
+  "Mods": {
+    "hand-shaker": {
+      "mode": "REQUIRED",
+      "action": "kick"
+    },
+    "xraymod": {
+      "mode": "BLACKLISTED",
+      "action": "kick"
+    },
+    "testmod": {
+      "mode": "BLACKLISTED",
+      "action": "kick"
+    },
+    "forge": {
+      "mode": "BLACKLISTED",
+      "action": "kick"
+    }
+  }
+}
+```
+
 ## Configs (4.X)
 
 Example of default `config.yml` for Paper server:
