@@ -1,4 +1,14 @@
-### New commands (4.0.0)
+### 5.0.0 Commands
+
+Added `/handshaker info`, `/handshaker info <mod>`, `/handshaker ignore add|list|remove <mod> (kick|ban)`
+Updated `/handshaker player <player>` to show mods added date (when server first time seen that mod on a client)
+
+- `/handshaker info` - Lists all mods with player count next to them.
+- `/handshaker info <mod>` Lists all players seen with that mod.
+- `/handshaker ignore add|list|remove <mod>` - Add/removes to ignore list to hide them from appearing for commands which displays all mods. 
+- `/handshaker add <mod> <mode> kick|ban` - Added `kick|ban` for `blacklisted` mode
+
+### 4.0.0 commands
 
 In 4.0.0 was fully redesigned config system by removing operation modes, blacklist and whitelist, to make mod handling more personalized. Instead was introduced `<status>` which can be `allowed / required / blacklisted`.
 
