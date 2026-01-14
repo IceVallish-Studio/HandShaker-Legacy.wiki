@@ -11,6 +11,11 @@
 - `Strict` - Kick clients with blacklisted mods + Kick non Hand-shaker mod clients.
 - `Vanilla` - Kick clients with blacklisted mods but ignoring non Hand-shaker mod clients (Could be dangerous if clients spoofs clients)
 
+`allow_bedrock_players`: (5.2.0+)
+
+- `true` - Allows GeyserMC/Floodgate players to join
+- `false` - (Default)
+
 `Default Mode`:
 
 - `allowed` - Unlisted mods are permitted (permissive)
