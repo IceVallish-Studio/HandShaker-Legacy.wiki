@@ -1,3 +1,12 @@
+### 6.0.0 Commands
+
+New: `config` `manage` `mode` - updated command structure
+
+- `/handshaker config <allow_bedrock | behavior | integrity | playerdb_enabled | whietlist> <value>` - Allows to edit config.yml with commands
+- `/handshaker info (all_mods | configured_mods | mod)` - Shows general info, Info about all/single mods (required playerdb to be on) 
+- `/handshaker manage <add | change | ignore | player | remove> ...` - Mod related management, categorized old commands
+- `/handshaker mode <mods_blacklisted | mods_required | mods_whitelisted> <on | off>` - Allows to disable/enable lists 
+
 ### 5.0.0 Commands
 
 Added `/handshaker info`, `/handshaker info <mod>`, `/handshaker ignore add|list|remove <mod> (kick|ban)`
