@@ -1,3 +1,90 @@
+## 6.0.0
+
+Returned back to yml files, to store comments inside files
+
+```yaml
+config: v4
+
+# Behavior: "strict" - Force requires client-side mod or "vanilla" allow also non-mod clients
+behavior: strict
+
+# Integrity Mode: "signed" or "dev" - allow unsigned mods (if you are building own client/server fork)
+integrity-mode: signed
+
+# Whitelist mode: true = only allowed mods (inside whitelisted.yml), false = allowed by default
+whitelist: false
+
+# Allow Bedrock players
+allow-bedrock-players: false
+
+# Player Database: Store and track player mod history (requires playerdb to be enabled)
+playerdb-enabled: false
+
+# Mod List Toggles: Enable/disable each mod list without losing configuration
+mods-required-enabled: true
+mods-blacklisted-enabled: true
+mods-whitelisted-enabled: true
+
+# Kick Messages - customize as needed (use {mod} for mod name)
+messages:
+  kick: "You are using a blacklisted mod: {mod}. Please remove it to join this server."
+  no-handshake: "To connect to this server please download 'Hand-shaker' mod."
+  missing-whitelist: "You are missing required mods: {mod}. Please install them to join this server."
+  invalid-signature: "Invalid client signature. Please use the official HandShaker client mod."
+
+  ban: "You have been banned for using a blacklisted mod: {mod}."
+  bedrock: "Bedrock players are not allowed on this server."
+  # custom messages for actions can be added here
+  test_action: "Hi, {player}! You are using {mod}! Thanks for using it!"
+```
+```yaml
+actions:
+#System actions (Uses hardcoded functions, not recomended to copy these)
+  kick:
+    commands:
+      - "kick {player} {messages.kick}"
+
+  ban:
+    commands:
+      - "ban {player} {messages.ban}"
+    log: true
+    
+  log:
+    missing: "{player} tried to join but missing required mod/mods: {mod}"
+    blacklisted: "{player} tried to join with blacklisted mod/mods: {mod}"
+
+#Examples of custom actions
+
+  test_action:
+    commands:
+      - "msg {player} {messages.test_action}"
+      - "give {player} minecraft:diamond 1"
+      - "say Say Hello to {player}, who is using {mod}!"
+
+  watchdog:
+    commands:
+      - "ac increase_alert_level {player} 1000"
+```
+```yaml
+required:
+  hand-shaker: none
+```
+```yaml
+ignored:
+  - fabric-api
+  - fabric-loader
+```
+```yaml
+blacklisted:
+  xray: ban
+  forge: kick
+  sus_mod: watchdog
+```
+```yaml
+whitelisted:
+  sodium: none
+```
+
 ## 5.0.0
 
 `Integrity`:
